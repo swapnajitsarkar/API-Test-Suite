@@ -1,0 +1,44 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Banking API Test Suite" verbose="2" parallel="false">
+
+    <listeners>
+        <listener class-name="org.testng.reporters.SuiteHTMLReporter"/>
+    </listeners>
+
+    <!-- ── Auth module ──────────────────────────────────────────────────── -->
+    <test name="Auth Tests" group-by-instances="true">
+        <groups>
+            <run>
+                <include name="auth"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.banking.tests.auth.AuthTests"/>
+        </classes>
+    </test>
+
+    <!-- ── Accounts module ─────────────────────────────────────────────── -->
+    <test name="Account Tests" group-by-instances="true">
+        <groups>
+            <run>
+                <include name="accounts"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.banking.tests.accounts.AccountTests"/>
+        </classes>
+    </test>
+
+    <!-- ── Transactions / Transfers module ─────────────────────────────── -->
+    <test name="Transaction Tests" group-by-instances="true">
+        <groups>
+            <run>
+                <include name="transactions"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.banking.tests.transactions.TransactionTests"/>
+        </classes>
+    </test>
+
+</suite>
